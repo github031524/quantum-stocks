@@ -1,0 +1,41 @@
+{
+"rows": [
+{
+"symbol": "PSQL",
+"currency": "EUR",
+"cashLocal": 312900000,
+"burnPerMonthLocal": 5027333,
+"asOf": "2026-08-27",
+"source": "Pasqal H1 2026 results (Sep 24, 2026): cash ~EUR 312.9M after the SPAC closed Aug 27, 2026; H1 operating cash use EUR 25.2M plus investing EUR 5.0M over 6 months",
+"url": "https://quantumcomputingreport.com/pasqal-reports-h1-2026-financial-results-e312-9m-post-spac-cash-balance-14-revenue-growth-and-1000-atom-scale/",
+"note": "FMP's cash-flow data for PSQL is the pre-merger SPAC shell, so cash and burn come from Pasqal's own release. Debt is FMP's June 30 figure and may not include the convertible financing raised at closing."
+},
+{
+"symbol": "BTQ",
+"currency": "CAD",
+"cashLocal": 21570000,
+"burnPerMonthLocal": 2844444,
+"asOf": "2026-09-30",
+"source": "BTQ Q3 2026 financials (Nov 17, 2026): cash C$21.6M at Sep 30; C$25.6M operating cash used over 9 months",
+"url": "https://www.panabee.com/news/btq-earnings-q3-2026",
+"note": "FMP's BTQ statements stop at March 2026, so cash and burn come from the Q3 report. Debt is FMP's March 2026 figure."
+},
+{
+"symbol": "GIW",
+"spac": true,
+"asOf": "2026-09-30",
+"source": "GigCapital8 Q3 2026 10-Q: about $262M held in trust for the merger or redemptions; $0.44M outside trust",
+"url": "https://www.panabee.com/news/gigcapital8-earnings-q3-2026",
+"note": "Blank-check company (SPAC) merging with Quantisimo. Cash shown is cash outside the trust; runway does not apply."
+},
+{
+"symbol": "ARQQ",
+"currency": "USD",
+"cashLocal": 51000000,
+"asOf": "2026-09-30",
+"source": "Arqit preliminary FY2026 results (Oct 8, 2026): cash and equivalents approximately $51M at Sep 30, 2026 (unaudited)",
+"url": "https://www.globenewswire.com/news-release/2026/10/08/3377280/0/en/index.html",
+"note": "FMP's ARQQ balance sheet stops at March 2026. Cash is Arqit's rounded preliminary year-end figure; burn falls back to FMP's latest cash flows."
+}
+]
+}

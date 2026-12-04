@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quantum stocks</title>
+<style>
+:root{
+  --color-fg:#1f1e1d;--color-fg-muted:#6b6a68;--color-bg:#faf9f5;--color-panel:#ffffff;--color-border-line:#e6e4dd;
+  --color-ok:#2e7d4f;--color-warn:#a8650a;--color-bad:#c0392b;
+  --font-sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Tiempos Headline",Georgia,"Times New Roman",serif;
+  --fs-caption:12px;--fs-body:14px;--fs-heading:17px;--fs-title:30px;--fw-medium:500;
+  --gap-xs:4px;--gap-sm:8px;--gap-md:12px;--gap-lg:20px;--gap-xl:32px;--pad-lg:16px;--radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--color-fg:#ecebe7;--color-fg-muted:#a3a19b;--color-bg:#1f1e1c;--color-panel:#272624;--color-border-line:#3a3935;
+    --color-ok:#5fb98a;--color-warn:#e0a24a;--color-bad:#ec7a6d;}
+}
+html,body{margin:0;background:var(--color-bg)}
+body{padding:24px}
+.qd{font-family:var(--font-sans);color:var(--color-fg);max-width:1400px;margin:0 auto}
+.qd h1{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title);margin:0 0 var(--gap-lg)}
+.qd h2{font-size:var(--fs-heading);font-weight:var(--fw-medium);margin:var(--gap-xl) 0 var(--gap-sm)}
+.qd-panel{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--radius)}
+.qd-scroll{overflow-x:auto;min-height:220px}
+.qd-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:var(--fs-body)}
+.qd-table th,.qd-table td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.qd-table tbody tr:last-child td{border-bottom:none}
+.qd-table tbody tr{height:36px}
+.qd-table tbody td{height:36px;padding-top:0;padding-bottom:0;line-height:20px;box-sizing:border-box;vertical-align:middle}
+.qd-table tbody .qd-pill{padding:0 8px;line-height:20px}
+.qd-table th{font-size:var(--fs-caption);color:var(--color-fg-muted);font-weight:var(--fw-medium);vertical-align:bottom;cursor:pointer;user-select:none;line-height:1.25}
+.qd-table th:hover{color:var(--color-fg)}
+.qd-table th[aria-sort=ascending]::after{content:" ▲";font-size:9px}
+.qd-table th[aria-sort=descending]::after{content:" ▼";font-size:9px}
+.qd-table .l{text-align:left}
+.qd-table .sym{position:sticky;left:0;background:var(--color-panel);z-index:1;font-weight:var(--fw-medium)}
+.qd-table td.name{color:var(--color-fg-muted);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.qd-table td.muted{color:var(--color-fg-muted)}
+.qd-table td.ins-b{color:var(--color-ok)}
+.qd-table td.ins-s{color:var(--color-bad)}
+.qd-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:var(--fw-medium)}
+.qd-pill.bad{color:var(--color-bad);background:color-mix(in srgb,var(--color-bad) 12%,transparent)}
+.qd-pill.warn{color:var(--color-warn);background:color-mix(in srgb,var(--color-warn) 14%,transparent)}
+.qd-pill.ok{color:var(--color-ok);background:color-mix(in srgb,var(--color-ok) 12%,transparent)}
+.qd-pill.na{color:var(--color-fg-muted)}
+.qd-sep{border-left:1px solid var(--color-border-line)}
+.qd-msg{padding:var(--pad-lg) !important;color:var(--color-fg-muted);white-space:normal !important}
+.qd-hint{font-size:var(--fs-caption);color:var(--color-fg-muted);margin:var(--gap-sm) 0 0}
+.qd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--gap-md);min-height:120px}
+.qd-card{padding:var(--pad-lg);display:flex;flex-direction:column;gap:var(--gap-xs)}
+.qd-kind{font-size:var(--fs-caption);text-transform:uppercase;letter-spacing:.05em;color:var(--color-fg-muted)}
+.qd-kind.change{color:var(--color-warn)}
+.qd-cname{font-size:var(--fs-heading);font-weight:var(--fw-medium)}
+.qd-meta{font-size:var(--fs-caption);color:var(--color-fg-muted)}
+.qd-card p{margin:var(--gap-xs) 0;line-height:1.45;font-size:var(--fs-body)}
+.qd-card a{font-size:var(--fs-caption);color:var(--color-fg-muted)}
+.qd details{margin-top:var(--gap-xl);color:var(--color-fg-muted);font-size:var(--fs-caption);line-height:1.5}
+.qd details summary{cursor:pointer;color:var(--color-fg)}
+.qd details li{margin:4px 0}
+@media (max-width:600px){body{padding:12px}}
+</style>
+</head>
+<body>
+<div class="qd">
+  <h1 id="title">Quantum stocks</h1>
+
+  <section id="screen-table" class="qd-panel">
+    <div class="qd-scroll">
+      <table class="qd-table">
+        <thead>
+          <tr>
+            <th class="l sym" data-sort="symbol">Symbol</th>
+            <th class="l" data-sort="name">Company</th>
+            <th data-sort="price">Price</th>
+            <th data-sort="offHighPct">% off<br>52-wk high</th>
+            <th class="qd-sep" data-sort="debtM">Debt<br>($M)</th>
+            <th data-sort="cashM">Cash<br>($M)</th>
+            <th data-sort="burnM">Burn / mo<br>($M)</th>
+            <th data-sort="runwayMo" aria-sort="descending">Cash runway<br>(months)</th>
+            <th class="qd-sep" data-sort="buysN">Insider buys<br>(1yr)</th>
+            <th data-sort="buysM">Buys<br>($M)</th>
+            <th data-sort="sellsN">Insider sells<br>(1yr)</th>
+            <th data-sort="sellsM">Sells<br>($M)</th>
+            <th class="qd-sep" data-sort="asOf">Financials<br>as of</th>
+          </tr>
+        </thead>
+        <tbody id="rows"><tr><td class="l qd-msg" colspan="13">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="qd-hint">Prices are from FMP as of the last update. Dollar figures are in US dollars. Insider columns cover the last 12 months. Tap a column heading to sort. <span id="updated"></span></p>
+
+  <h2 id="pipeline">Upcoming quantum listings and symbol changes</h2>
+  <div class="qd-cards" id="cards"></div>
+
+  <details id="definitions">
+    <summary>How the numbers are worked out</summary>
+    <ul>
+      <li><b>% off 52-wk high</b>: how far the price sits below the highest price of the last 52 weeks.</li>
+      <li><b>Debt</b>: all debt on the latest balance sheet, including convertible notes and lease obligations.</li>
+      <li><b>Cash</b>: cash plus short-term investments on the latest balance sheet. Long-term investments are left out.</li>
+      <li><b>Burn / mo</b>: average monthly free cash flow (operating cash flow minus capital spending) over the reports from the last 12 months. Some non-US companies report every 6 months, so their reports are weighted by the months they cover.</li>
+      <li><b>Cash runway</b>: cash divided by monthly burn. It ignores new fundraising, so it is a worst case. Under 12 months is red, 12 to 24 is amber.</li>
+      <li><b>Insider buys</b>: open-market purchases only. <b>Insider sells</b>: open-market sales only, including pre-planned (10b5-1) sales. Option exercises, stock grants, gifts and shares withheld for taxes are not counted. Dollar value is shares times the reported price.</li>
+      <li>Non-US companies often don't file US insider reports (Form 4), so a 0 there can mean "not reported".</li>
+      <li>Where FMP's figures are missing or out of date, the row uses the company's own report. Non-US companies' figures are converted to US dollars at the exchange rate on the day of the update.</li>
+      <li>Updated once each weekday morning. If FMP has no price for a stock, Yahoo Finance is used instead.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  const fmt1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmt2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const show = (v, f) => (v === null || v === undefined ? '—' : f.format(v));
+  const sort = { key: 'runwayMo', dir: -1 };
+  let data = [];
+  const tbody = document.getElementById('rows');
+
+  const td = (text, cls) => {
+    const c = document.createElement('td');
+    if (cls) c.className = cls;
+    c.textContent = text;
+    return c;
+  };
+
+  function draw() {
+    tbody.replaceChildren();
+    const val = (r) => (sort.key === 'runwayMo' && r.runway === 'Cash-flow positive' ? 1e9 : r[sort.key]);
+    const rows = data.slice().sort((a, b) => {
+      const x = val(a), y = val(b);
+      const xn = x === null || x === undefined, yn = y === null || y === undefined;
+      if (xn || yn) return xn && yn ? 0 : (xn ? 1 : -1);
+      return (x < y ? -1 : x > y ? 1 : 0) * sort.dir;
+    });
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.appendChild(td(r.symbol, 'l sym'));
+      const nm = td(r.name, 'l name'); nm.title = r.name; tr.appendChild(nm);
+      tr.appendChild(td(show(r.price, fmt2)));
+      tr.appendChild(td(show(r.offHighPct, fmt1)));
+      tr.appendChild(td(show(r.debtM, fmt1), 'qd-sep'));
+      tr.appendChild(td(show(r.cashM, fmt1)));
+      tr.appendChild(td(show(r.burnM, fmt2)));
+      const rc = document.createElement('td');
+      const pill = document.createElement('span');
+      const cls = typeof r.runwayMo === 'number' ? (r.runwayMo < 12 ? 'bad' : r.runwayMo < 24 ? 'warn' : 'ok') : (r.runway === 'Cash-flow positive' ? 'ok' : 'na');
+      pill.className = 'qd-pill ' + cls;
+      pill.textContent = r.runway;
+      rc.appendChild(pill);
+      tr.appendChild(rc);
+      tr.appendChild(td(String(r.buysN), 'qd-sep ' + (r.buysN ? 'ins-b' : 'muted')));
+      tr.appendChild(td(show(r.buysM, fmt2), r.buysN ? 'ins-b' : 'muted'));
+      tr.appendChild(td(String(r.sellsN), r.sellsN ? 'ins-s' : 'muted'));
+      tr.appendChild(td(show(r.sellsM, fmt2), r.sellsN ? 'ins-s' : 'muted'));
+      tr.appendChild(td(r.asOf || '—', 'qd-sep muted'));
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.querySelectorAll('.qd-table th[data-sort]').forEach((th) => {
+    th.addEventListener('click', () => {
+      const key = th.getAttribute('data-sort');
+      sort.dir = sort.key === key ? -sort.dir : (key === 'symbol' || key === 'name' || key === 'runwayMo' ? 1 : -1);
+      sort.key = key;
+      document.querySelectorAll('.qd-table th[data-sort]').forEach((h) => h.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', sort.dir === 1 ? 'ascending' : 'descending');
+      draw();
+    });
+  });
+
+  function drawCards(rows) {
+    const box = document.getElementById('cards');
+    box.replaceChildren();
+    rows.forEach((r) => {
+      const card = document.createElement('div');
+      card.className = 'qd-panel qd-card';
+      const kind = document.createElement('div');
+      kind.className = 'qd-kind' + (r.kind === 'Symbol change' ? ' change' : '');
+      kind.textContent = r.kind || '';
+      const nm = document.createElement('div');
+      nm.className = 'qd-cname';
+      nm.textContent = r.name || '';
+      const meta = document.createElement('div');
+      meta.className = 'qd-meta';
+      meta.textContent = [r.ticker ? 'Ticker: ' + r.ticker : '', r.timing || ''].filter(Boolean).join(' · ');
+      const body = document.createElement('p');
+      body.textContent = r.detail || '';
+      card.append(kind, nm, meta, body);
+      if (r.url && /^https?:\/\//.test(r.url)) {
+        const a = document.createElement('a');
+        a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Source: ' + (r.source || 'link');
+        card.appendChild(a);
+      }
+      box.appendChild(card);
+    });
+  }
+
+  const bust = '?t=' + Date.now();
+  fetch('data/screen.json' + bust).then((r) => r.json()).then((j) => {
+    data = j.rows || [];
+    draw();
+    if (j.updated) {
+      const d = new Date(j.updated);
+      document.getElementById('updated').textContent = 'Updated ' + d.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' PT.';
+    }
+  }).catch(() => {
+    tbody.replaceChildren();
+    const tr = document.createElement('tr');
+    const c = td('Couldn\'t load the data file.', 'l qd-msg'); c.colSpan = 13;
+    tr.appendChild(c); tbody.appendChild(tr);
+  });
+  fetch('data/pipeline.json' + bust).then((r) => r.json()).then((j) => drawCards(j.rows || [])).catch(() => {});
+})();
+</script>
+</body>
+</html>
