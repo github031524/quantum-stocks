@@ -61,10 +61,25 @@ body{padding:24px}
 .qd details summary{cursor:pointer;color:var(--color-fg)}
 .qd details li{margin:4px 0}
 @media (max-width:600px){body{padding:12px}}
+.qd-lock{font-family:var(--font-sans);color:var(--color-fg);max-width:340px;margin:12vh auto 0;padding:var(--pad-lg) 24px 24px}
+.qd-lock h1{font-family:var(--font-serif);font-weight:400;font-size:24px;margin:0 0 var(--gap-md)}
+.qd-lock p{color:var(--color-fg-muted);font-size:var(--fs-body);margin:0 0 var(--gap-md)}
+.qd-lock input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-bg);color:var(--color-fg)}
+.qd-lock label.rem{display:flex;gap:6px;align-items:center;font-size:var(--fs-caption);color:var(--color-fg-muted);margin:var(--gap-sm) 0 var(--gap-md)}
+.qd-lock button{width:100%;font:inherit;font-weight:var(--fw-medium);padding:10px;border:0;border-radius:8px;background:var(--color-fg);color:var(--color-bg);cursor:pointer}
+.qd-lock .err{color:var(--color-bad);font-size:var(--fs-caption);min-height:18px;margin:var(--gap-sm) 0 0}
 </style>
 </head>
 <body>
-<div class="qd">
+<form class="qd-panel qd-lock" id="lock" hidden>
+  <h1>Quantum Portfolio Stocks</h1>
+  <p>Enter the password to view this page.</p>
+  <input type="password" id="pw" autocomplete="current-password" aria-label="Password" autofocus>
+  <label class="rem"><input type="checkbox" id="remember" checked> Remember me on this device for 30 days</label>
+  <button type="submit">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<div class="qd" id="app" hidden>
   <h1 id="title">Quantum Portfolio Stocks (updated daily)</h1>
 
   <section id="screen-table" class="qd-panel">
@@ -112,6 +127,7 @@ body{padding:24px}
   </details>
 </div>
 
+<!-- SEALED_DATA -->
 <script>
 (function () {
   const fmt1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -206,21 +222,70 @@ body{padding:24px}
     });
   }
 
-  const bust = '?t=' + Date.now();
-  fetch('data/screen.json' + bust).then((r) => r.json()).then((j) => {
-    data = j.rows || [];
+  function showAll(j) {
+    data = (j.screen && j.screen.rows) || [];
     draw();
-    if (j.updated) {
-      const d = new Date(j.updated);
+    drawCards((j.pipeline && j.pipeline.rows) || []);
+    if (j.screen && j.screen.updated) {
+      const d = new Date(j.screen.updated);
       document.getElementById('updated').textContent = 'Updated ' + d.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' PT.';
     }
-  }).catch(() => {
-    tbody.replaceChildren();
-    const tr = document.createElement('tr');
-    const c = td('Couldn\'t load the data file.', 'l qd-msg'); c.colSpan = 13;
-    tr.appendChild(c); tbody.appendChild(tr);
+    document.getElementById('lock').hidden = true;
+    document.getElementById('app').hidden = false;
+  }
+
+  const sealed = window.__QD_SEALED__;
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const STORE = 'qd-key-v1';
+
+  async function keyFrom(password) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(sealed.salt), iterations: sealed.rounds }, base, 256));
+  }
+  async function open(raw) {
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(sealed.iv) }, key, b64(sealed.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  const saveKey = (raw) => { try { localStorage.setItem(STORE, JSON.stringify({ k: btoa(String.fromCharCode(...raw)), until: Date.now() + 30 * 864e5 })); } catch (e) {} };
+  const loadKey = () => { try { const v = JSON.parse(localStorage.getItem(STORE) || 'null'); return v && v.until > Date.now() ? b64(v.k) : null; } catch (e) { return null; } };
+  const dropKey = () => { try { localStorage.removeItem(STORE); } catch (e) {} };
+
+  if (!sealed) {
+    // Local preview without encryption: read the data files directly.
+    const bust = '?t=' + Date.now();
+    Promise.all([fetch('data/screen.json' + bust).then((r) => r.json()), fetch('data/pipeline.json' + bust).then((r) => r.json())])
+      .then(([screen, pipeline]) => showAll({ screen, pipeline }))
+      .catch(() => { document.getElementById('app').hidden = false; tbody.replaceChildren(); });
+    return;
+  }
+
+  const lock = document.getElementById('lock');
+  const err = document.getElementById('err');
+  (async () => {
+    const saved = loadKey();
+    if (saved) {
+      try { showAll(await open(saved)); return; } catch (e) { dropKey(); }
+    }
+    lock.hidden = false;
+    document.getElementById('pw').focus();
+  })();
+  lock.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const btn = lock.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Opening…';
+    try {
+      const raw = await keyFrom(document.getElementById('pw').value);
+      const j = await open(raw);
+      if (document.getElementById('remember').checked) saveKey(raw); else dropKey();
+      showAll(j);
+    } catch (x) {
+      err.textContent = 'Wrong password.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Open';
+    }
   });
-  fetch('data/pipeline.json' + bust).then((r) => r.json()).then((j) => drawCards(j.rows || [])).catch(() => {});
 })();
 </script>
 </body>
