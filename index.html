@@ -99,7 +99,7 @@ body{padding:24px}
   <details id="definitions">
     <summary>How the numbers are worked out</summary>
     <ul>
-      <li><b>% off 52-wk high</b>: how far the price sits below the highest price of the last 52 weeks.</li>
+      <li><b>% off 52-wk high</b>: how far the price sits below the highest price of the last 52 weeks. Over 50% is red, 25 to 50% is amber.</li>
       <li><b>Debt</b>: all debt on the latest balance sheet, including convertible notes and lease obligations.</li>
       <li><b>Cash</b>: cash plus short-term investments on the latest balance sheet. Long-term investments are left out.</li>
       <li><b>Burn / mo</b>: average monthly free cash flow (operating cash flow minus capital spending) over the reports from the last 12 months. Some non-US companies report every 6 months, so their reports are weighted by the months they cover.</li>
@@ -142,7 +142,12 @@ body{padding:24px}
       tr.appendChild(td(r.symbol, 'l sym'));
       const nm = td(r.name, 'l name'); nm.title = r.name; tr.appendChild(nm);
       tr.appendChild(td(show(r.price, fmt2)));
-      tr.appendChild(td(show(r.offHighPct, fmt1)));
+      const oc = document.createElement('td');
+      const op = document.createElement('span');
+      op.className = 'qd-pill ' + (typeof r.offHighPct === 'number' ? (r.offHighPct > 50 ? 'bad' : r.offHighPct > 25 ? 'warn' : 'ok') : 'na');
+      op.textContent = show(r.offHighPct, fmt1);
+      oc.appendChild(op);
+      tr.appendChild(oc);
       tr.appendChild(td(show(r.debtM, fmt1), 'qd-sep'));
       tr.appendChild(td(show(r.cashM, fmt1)));
       tr.appendChild(td(show(r.burnM, fmt2)));
