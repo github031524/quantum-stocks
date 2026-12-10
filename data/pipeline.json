@@ -1,50 +1,59 @@
 {
-"rows": [
-{
-"kind": "Symbol change",
-"name": "GigCapital8 → Quantisimo Holding",
-"ticker": "GIW → QSMO",
-"timing": "Expected Q1 2027",
-"detail": "GIW, the SPAC on this list, signed a definitive deal to merge with Quantisimo, a quantum platform formed by WISeKey and SEALSQ (LAES). After closing the stock should trade as QSMO. Needs GIW shareholder approval and at least $15M of cash.",
-"source": "Dealroom",
-"url": "https://dealroom.co/news/163503-quantisimo-to-go-public-via-spac-at-666m-valuation/"
-},
-{
-"kind": "Upcoming listing",
-"name": "SEEQC",
-"ticker": "SEQC (reserved)",
-"timing": "Date not set",
-"detail": "Quantum chip and control-electronics maker. Filed an S-1 on June 29, 2026 for a Nasdaq listing, alongside a merger with Allegro Merger Corp and a $65M PIPE. Its filing says the closing date can't yet be estimated.",
-"source": "Quantum Computing Report",
-"url": "https://quantumcomputingreport.com/seeqc-files-form-s-1-for-nasdaq-ipo-parallel-to-ongoing-allegro-merger-process/"
-},
-{
-"kind": "Upcoming listing",
-"name": "Terra Quantum",
-"ticker": "Not announced",
-"timing": "No earlier than 2027",
-"detail": "Quantum software company with a signed SPAC deal (Axiom Intelligence Acquisition Corp 1, May 2026). The merger registration (Form F-4) hasn't been filed yet, so it may slip past the next 6 months.",
-"source": "Quantum Market Cap",
-"url": "https://quantummarketcap.com/company/terra-quantum"
-},
-{
-"kind": "Upcoming listing",
-"name": "Korea Quantum Computing (KQC Quantum)",
-"ticker": "KQC (planned)",
-"timing": "Expected H1 2027",
-"detail": "Korean quantum software and post-quantum security company. Signed a merger with the SPAC Charlton Aria Acquisition Corp (CHAR) on Oct 7, 2026, valued at about $80M. Plans to trade on Nasdaq as KQC after closing.",
-"source": "Quantum Computing Report",
-"url": "https://quantumcomputingreport.com/korea-quantum-computing-kqc-to-go-public-on-nasdaq-via-80-million-spac-merger-with-charlton-aria/"
-},
-{
-"kind": "Watch",
-"name": "Quantum Art",
-"ticker": "None",
-"timing": "No deal signed",
-"detail": "Israeli trapped-ion company reported in SPAC talks since July 2026. Still described as exploring a Nasdaq listing; no agreement announced.",
-"source": "Admiral Markets",
-"url": "https://admiralmarkets.com/education/articles/shares/quantum-art-ipo"
-}
-],
-"checked": "2026-12-04"
+  "rows": [
+    {
+      "kind": "Symbol change",
+      "name": "GigCapital8 → Quantisimo Holding",
+      "ticker": "GIW → QSMO",
+      "timing": "Expected Q1 2027",
+      "detail": "GIW, the SPAC on this list, signed a definitive deal to merge with Quantisimo, a quantum platform formed by WISeKey and SEALSQ (LAES). After closing the stock should trade as QSMO. Needs GIW shareholder approval and at least $15M of cash.",
+      "source": "Dealroom",
+      "url": "https://dealroom.co/news/163503-quantisimo-to-go-public-via-spac-at-666m-valuation/"
+    },
+    {
+      "kind": "Upcoming listing",
+      "name": "EigenQ",
+      "ticker": "EIGQ (planned)",
+      "timing": "Vote Dec 23, 2026; close expected Q4 2026",
+      "detail": "Quantum security, communications and sensing company merging with the SPAC Silicon Valley Acquisition Corp (SVAQ). Its merger filing (Form S-4) was declared effective Dec 3; the SPAC's shareholders vote on Dec 23, 2026, and the deal is expected to close shortly after. It plans to trade on Nasdaq as EIGQ.",
+      "source": "SVAQ press release, Form 8-K (Dec 4, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0002085659/000121390026126649/ea031451202ex99-1.htm"
+    },
+    {
+      "kind": "Upcoming listing",
+      "name": "SEEQC",
+      "ticker": "SEQC (reserved)",
+      "timing": "Date not set",
+      "detail": "Quantum chip and control-electronics maker. It ended its planned merger with Allegro Merger Corp in August 2026 and is now going public through a regular IPO on Nasdaq; its latest S-1 amendment (Sep 22, 2026) leaves the share count, price and date blank.",
+      "source": "SEC Form S-1/A (Amendment No. 3)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001779977/000121390026102075/ea0288470-07.htm"
+    },
+    {
+      "kind": "Upcoming listing",
+      "name": "Terra Quantum",
+      "ticker": "Not announced",
+      "timing": "No earlier than 2027",
+      "detail": "Quantum software company with a signed SPAC deal (Axiom Intelligence Acquisition Corp 1, May 2026). The merger registration (Form F-4) hasn't been filed yet, so it may slip past the next 6 months.",
+      "source": "Quantum Market Cap",
+      "url": "https://quantummarketcap.com/company/terra-quantum"
+    },
+    {
+      "kind": "Upcoming listing",
+      "name": "Korea Quantum Computing (KQC Quantum)",
+      "ticker": "KQC (planned)",
+      "timing": "Expected H1 2027",
+      "detail": "Korean quantum software and post-quantum security company. Signed a merger with the SPAC Charlton Aria Acquisition Corp (CHAR) on Oct 7, 2026, valued at about $80M. Plans to trade on Nasdaq as KQC after closing.",
+      "source": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/korea-quantum-computing-kqc-to-go-public-on-nasdaq-via-80-million-spac-merger-with-charlton-aria/"
+    },
+    {
+      "kind": "Watch",
+      "name": "Quantum Art",
+      "ticker": "None",
+      "timing": "No deal signed",
+      "detail": "Israeli trapped-ion company reported in SPAC talks since July 2026. Still described as exploring a Nasdaq listing; no agreement announced.",
+      "source": "Admiral Markets",
+      "url": "https://admiralmarkets.com/education/articles/shares/quantum-art-ipo"
+    }
+  ],
+  "checked": "2026-12-10"
 }
